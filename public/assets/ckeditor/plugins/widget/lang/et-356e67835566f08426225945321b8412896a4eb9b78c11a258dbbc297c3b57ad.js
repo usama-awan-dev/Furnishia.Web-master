@@ -1,0 +1,1 @@
+CKEDITOR.plugins.setLang("widget","et",{move:"Liigutamiseks kl\xf5psa ja lohista",label:"%1 vidin"});

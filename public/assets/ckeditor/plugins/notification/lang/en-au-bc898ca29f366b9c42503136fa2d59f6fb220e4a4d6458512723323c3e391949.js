@@ -1,0 +1,1 @@
+CKEDITOR.plugins.setLang("notification","en-au",{closed:"Notification closed."});

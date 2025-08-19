@@ -1,0 +1,8 @@
+<% if user_signed_in? %>
+$('#likes-count').text('<%= @likes_count %> likes');
+<% else %>
+//toastr.error('Sign in to comment')
+$('#signin_signup_modal').modal('show');
+<% end %>
+
+

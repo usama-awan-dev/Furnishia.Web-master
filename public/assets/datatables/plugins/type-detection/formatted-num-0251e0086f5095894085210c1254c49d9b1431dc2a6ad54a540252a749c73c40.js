@@ -1,0 +1,1 @@
+jQuery.fn.dataTableExt.aTypes.unshift(function(a){var e=a.replace(/[^\d\-\.\/a-zA-Z]/g,"");return!isNaN(e-parseFloat(e))||"-"===e?"formatted-num":null});

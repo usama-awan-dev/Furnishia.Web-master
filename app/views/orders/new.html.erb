@@ -1,0 +1,259 @@
+<style>
+.custom-order-section{
+  margin-top:150px;
+}
+.custom-shipping-headding{
+
+  background-color:#b41135;;
+  padding:10px;
+  color:#ffffff;
+  margin:30px auto;
+}
+.width-inputs{
+
+  width:100%;
+}
+.form-row{
+
+  margin:20px auto;
+}
+.asteric-color{
+
+  color:red;
+}
+.btn-design-checkout{
+
+  background-color:#b41135;;
+  color:#ffffff;
+  padding:10px;
+  margin:40px auto;
+  font-size:19px;
+}
+.error{
+  display:none;
+}
+
+.custom-product-details-section{
+  margin-top: 30px;
+border-radius: 10px;
+padding: 20px;
+background-color: #fff;
+border: 1px solid #e3e3e3;
+
+}
+
+.details-headding-section-product h4{
+
+  color: #3a3d56;
+border-bottom: 1px solid #ccc;
+line-height: 2;
+text-align: center;
+
+
+}
+
+.product-tbl-design{
+
+  margin:50px auto;
+}
+</style>
+
+<section class="product custom-order-section"><br><br>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6 col-xs-12 shipng-page" >
+        <div class="card-group" >
+          <div class="card p-4">
+            <div class="card-body" >
+              <%= simple_form_for @order, url: user_orders_path(user_id: current_or_guest_user.id), method: :post do |f| %>
+                <h4  class="custom-shipping-headding">Shipping Address</h4>
+                <%
+=begin%>
+ <p class="text-muted">Fill up your Details Below</p> 
+<%
+=end%>
+                <input value="" type="hidden" name="" id="user_role">
+                <div class="form-row">
+                  <div class="input-group-prepend width-inputs">
+                    <span class="input-group-text">
+                      <%
+=begin%>
+ <i class="fa fa-user"></i> 
+<%
+=end%>
+                      <span>Full Name<span class="asteric-color">*</span></span>
+                    </span>
+                  </div>
+                  <%= f.input :full_name, input_html: {class: 'form-control', placeholder: 'Full Name'}, label: false, wrapper: false %>
+                </div>
+
+                <div class="form-row">
+                  <div class="input-group-prepend width-inputs">
+                    <span class="input-group-text">
+                      <%
+=begin%>
+ <i class="fa fa-envelope-open"></i> 
+<%
+=end%>
+                      <span>Email <span class="asteric-color">*</span></span>
+                    </span>
+                  </div>
+                  <%= f.input :email, input_html: {class: 'form-control', placeholder: 'Email'}, label: false, wrapper: false %>
+                </div>
+
+                <div class="form-row">
+                  <div class="input-group-prepend width-inputs">
+                    <span class="input-group-text">
+                      <%
+=begin%>
+ <i class="fa fa-phone"></i> 
+<%
+=end%>
+                      <span>Phone Number <span class="asteric-color">*</span></span>
+                    </span>
+                  </div>
+                  <%= f.input :phone_number, input_html: {class: 'form-control', placeholder: 'Phone Number'}, label: false, wrapper: false %>
+                </div>
+                <div class="form-row">
+                  <div class="input-group-prepend width-inputs">
+                     <span class="input-group-text">
+                        <%
+=begin%>
+ <i class="fa fa-home"></i> 
+<%
+=end%>
+                        <span>Address <span class="asteric-color">*</span></span>
+                      </span>
+                    </div>
+                  <%= f.input :address, input_html: {class: 'form-control', placeholder: 'Address'}, label: false, wrapper: false %>
+                </div>
+
+                <div class="form-row">
+                  <div class="input-group-prepend width-inputs">
+                    <span class="input-group-text">
+                      <%
+=begin%>
+ <i class="fa fa-home"></i> 
+<%
+=end%>
+                      <span>City <span class="asteric-color">*</span></span>
+                    </span>
+                  </div>
+
+                  <%= f.input :city, input_html: {class: 'form-control', placeholder: 'City'}, label: false, wrapper: false %>
+                </div>
+                <div class="form-row">
+                  <div class="input-group-prepend width-inputs">
+                    <span class="input-group-text">
+                       <%
+=begin%>
+ <i class="fa fa-home"></i> 
+<%
+=end%>
+                       <span>State<span class="asteric-color">*</span></span>
+                    </span>
+                  </div>
+                  <%= f.input :state, input_html: {class: 'form-control', placeholder: 'State'}, label: false, wrapper: false %>
+                </div>
+                <div class="form-row">
+                  <div class="input-group-prepend width-inputs">
+                    <span class="input-group-text">
+                      
+                      <%
+=begin%>
+ <i class="fa fa-globe"></i>  
+<%
+=end%>
+                      
+                      <span>Zip Code<span class="asteric-color">*</span></span>
+                    </span>
+                  </div>
+                  <%= f.input :postal_code, input_html: {class: 'form-control', placeholder: 'Zip Code'}, label: false, wrapper: false %>
+                </div>
+
+                <div class="form-row">
+                  <div class="input-group-prepend width-inputs">
+                    <span class="input-group-text">
+                      <%
+=begin%>
+ <i class="fa fa-globe"></i> 
+<%
+=end%>
+                      <span>Country <span class="asteric-color">*</span></span>
+                    </span>
+                  </div>
+
+                  <%= f.input :country_name,input_html: {class: 'form-control'}, label: false, wrapper: false %>
+                </div>
+                <%= f.input :total_price, as: :hidden, :input_html => { :value => @total_price} %>
+                <%= f.submit 'Place Order', class: 'btn btn-secondary form-control btn-design-checkout' %>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+
+      <div> 
+
+      <div class="col-md-6 col-xs-12">
+
+      <div class="custom-product-details-section">
+
+      <div class="details-headding-section-product"> 
+         <h4  >Cart Details</h4>
+      </div>
+				<table class="table tbl product-tbl-design">
+					<thead>
+						<tr class= 'tbl-style'>
+							<th>Product</th>
+							<th>Price/Pc</th>
+							<th>Quantity</th>
+							<th>Total</th>
+						</tr>
+					</thead>
+					<tbody>
+          <% @cart_products.cartitems.each do  |item|%>
+						<tr>
+							<td class="align-middle">
+                <%#= image_tag  "#{item.product.image}", class:"img-fluid rounded shadow-sm", alt:"Responsive image" %>
+								<h6>
+									<a href="#" class="text-dark d-inline-block align-middle" id="txt"></a>
+                  <p class="text-dark d-inline-block align-middle"><%= item.product.title%></p>
+								</h6>
+								<span class="text-muted font-weight-normal font-italic d-block"><%#= item.product.category.title%></span>
+							</td>
+							<td class="align-middle"><strong> <%= item.product.price %> PKR </strong></td>
+							<td class="align-middle"><strong> x<%= item.quantity%> </strong></td>
+              <% if item.quantity > 1%>
+							  <td class="align-middle"><strong> <%= calculate_price(item.product.price, item.quantity)%> </strong></td>
+              <% else %>
+                <td class="align-middle"><strong> <%= item.product.price%> </strong></td>
+              <% end %>
+						</tr>
+          <% end %>
+					</tbody>
+					<tfoot>
+						<tr>
+							<td></td>
+							<td></td>
+							<th class="tbl-style">Grand Total:</th>
+							<th class="tbl-style"><%=@total_price%> Pkr</th>
+						</tr>
+					</tfoot>
+				</table>
+        </div>
+			</div>
+      
+      </div>
+
+
+			
+
+
+
+		</div>
+	</div><br><br>
+</section>

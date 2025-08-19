@@ -1,0 +1,73 @@
+class Admin::UsersController < AdminController
+  before_action :get_user, only: [:edit, :update, :destroy]
+  before_action :load_users, only: [:index]
+  load_and_authorize_resource
+
+
+  def index
+    # @users = User.vendor
+    # authorize! :index, @users
+  end
+
+  def new
+    # @user = User.new
+  end
+
+  def create
+    @user = User.new
+    if @user.save
+      flash[:success] = "Vendor was successfully created"
+      if current_user.is_admin?
+        redirect_to admin_users_path
+      elsif current_user.is_vendor?
+        @user.punch(request)
+        redirect_to admin_dashboards_path
+      end
+    else
+      render 'new'
+    end
+  end
+
+  def edit
+    # @user = User.friendly.find(params[:id])
+  end
+
+  def update
+    if @user.update(user_params)
+      flash[:success] = "Vendor successfully Updated"
+      if current_user.is_admin?
+        redirect_to admin_users_path
+      elsif current_user.is_vendor?
+        redirect_to admin_dashboards_path
+      end
+    else
+      render 'edit'
+    end
+  end
+
+  def destroy
+    @user.destroy
+    flash[:danger] = "Vendor Successfully Deleted"
+    redirect_to admin_users_path
+  end
+
+  def order_history
+    sql = "Select *,od.email as customer_email ,pt.title as product_title from Orders od INNER JOIN LineItems li  ON od.id = li.order_id INNER JOIN Products pt ON li.product_id = pt.id INNER JOIN Companies co On pt.company_id = co.id INNER JOIN Users us ON co.user_id = us.id where us.id = #{current_user.id}"
+    @orders = ActiveRecord::Base.connection.execute(sql)
+  end
+
+  private
+
+    def load_users
+      @users = User.accessible_by(current_ability)
+    end
+
+    def user_params
+      params.required(:user).permit(:first_name, :last_name, :email, :password, :password_confirmation,
+      :username,:contact_details, :role,:category_id, :active, :city_id, :AAA)
+    end
+
+    def get_user
+      @user = User.friendly.find(params[:id])
+    end
+end

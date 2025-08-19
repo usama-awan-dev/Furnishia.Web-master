@@ -1,0 +1,1 @@
+jQuery.fn.dataTable.ext.type.detect.unshift(function(e){if("string"!=typeof e)return null;var t=e.match(/^(\d+(?:\.\d+)?)\s*([a-z]+)/i),r=["b","kb","mb","gb","tb","pb"];return t&&-1!==jQuery.inArray(t[2].toLowerCase(),r)?"file-size":null});

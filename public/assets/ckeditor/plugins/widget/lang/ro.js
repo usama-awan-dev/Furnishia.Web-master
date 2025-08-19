@@ -1,0 +1,1 @@
+CKEDITOR.plugins.setLang("widget","ro",{move:"Apas\u0103 \u0219i trage pentru a muta",label:"%1 widget"});

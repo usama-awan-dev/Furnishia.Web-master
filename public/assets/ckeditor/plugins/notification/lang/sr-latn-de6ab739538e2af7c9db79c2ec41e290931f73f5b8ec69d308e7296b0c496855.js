@@ -1,0 +1,1 @@
+CKEDITOR.plugins.setLang("notification","sr-latn",{closed:"Obave\u0161tenje zatvoreno"});

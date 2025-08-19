@@ -1,0 +1,1 @@
+CKEDITOR.plugins.setLang("notification","ro",{closed:"Notificare \xeenchis\u0103."});

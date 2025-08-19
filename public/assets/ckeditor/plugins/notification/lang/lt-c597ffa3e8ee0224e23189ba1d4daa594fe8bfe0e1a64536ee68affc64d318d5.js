@@ -1,0 +1,1 @@
+CKEDITOR.plugins.setLang("notification","lt",{closed:"Prane\u0161imas u\u017edarytas."});

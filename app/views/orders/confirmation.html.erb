@@ -1,0 +1,90 @@
+<section class="product"><br><br>
+	<div class="container">
+		<div class="row">
+			<div class="col-md-4 col-xs-12 shipng-page">
+				<div class="card-group">
+			        <div class="card p-4">
+			            <div class="card-body">
+			            	<form class="simple_form" id="new-ordr" novalidate="novalidate" action="#" accept-charset="UTF-8" method="post">
+				            	<h4>Shipping Details</h4>
+				                <p class="text-muted">Check and Confirm Your Details Below</p>
+				                <input value="" type="hidden" name="" id="user_role">
+				                <hr><br>
+				                <div class="input-group mb-3">
+				                	<label>Name:</label>
+				                  	<p class="card-text"><%= @order["full_name"]%></p>
+				                </div>
+				                <div class="input-group mb-3">
+				                  	<label>Email:</label>
+				                  	<p class="card-text"><%= @order["email"]%></p>
+				                </div>
+				                <div class="input-group mb-3">
+				                  	<label>Phone #:</label>
+				                  	<p class="card-text"><%= @order["phone_number"]%></p>
+				                </div>
+				                <div class="input-group mb-3">
+				                  	<label>Address:</label>
+				                  	<p class="card-text"><%= "#{@order["address"]}, #{@order["city"]}, #{@order["state"]}, #{@order["country_name"]}"%></p>
+				                </div>
+                        <% if @order["zip_code"].present? %>
+                          <div class="input-group mb-4">
+                              <label>Zip Code:</label>
+                              <p class="card-text"><%=@order["zip_code"]%></p>
+                          </div>
+                        <% end %>
+				                <div class="row">
+				                	<div class="col-6">
+                             <%= link_to  "Edit Details", edit_orders_path, class: 'btn btn-secondary form-control edt-detls' %>
+				                	</div>
+									<div class="col-6">
+                            <%= link_to  "Confirm", confirm_orders_path, method: :patch, class: 'btn btn-secondary form-control cnfrm' %>
+				                	</div>
+								</div>
+			    			</form>
+			    		</div>
+            		</div>
+          		</div>
+			</div>
+			<div class="col-md-8 col-xs-12">
+				<h1 class="ordr-sum">Order Summary</h1>
+				<table class="table tbl">
+					<thead >
+						<tr class='tbl-style'>
+							<th>Product</th>
+							<th>Price/Pc</th>
+							<th>Quantity</th>
+							<th>Total</th>
+						</tr>
+					</thead>
+					<tbody>
+            <% @order_items.each do |item|%>
+            <% @product = get_product(item["product_id"]) %>
+              <tr>
+                <td class="align-middle">
+                  <h6>
+                    <p class="text-dark d-inline-block align-middle" ><%= @product.title%></p>
+                  </h6>
+                </td>
+                <td class="align-middle"><strong> <%= @product.price %> </strong></td>
+                <td class="align-middle"><strong> x<%= item["quantity"]%> </strong></td>
+                <% if item["quantity"] > 1%>
+                  <td class="align-middle"><strong> <%= calculate_price(@product.price, item["quantity"])%> </strong></td>
+                <% else %>
+                  <td class="align-middle"><strong> <%= @product.price %> </strong></td>
+                <% end %>
+              </tr>
+            <% end %>
+					</tbody>
+					<tfoot>
+						<tr>
+							<td></td>
+							<td></td>
+							<th class="tbl-style">Grand Total:</th>
+							<th class="tbl-style"> <%= @order["total_price"]%> Pkr</th>
+						</tr>
+					</tfoot>
+				</table>
+			</div>
+		</div>
+	</div><br><br>
+</section>

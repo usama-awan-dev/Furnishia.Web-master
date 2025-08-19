@@ -1,0 +1,1 @@
+jQuery.fn.dataTable.Api.register("average()",function(){var e=this.flatten();return e.reduce(function(e,r){return 1*e+1*r},0)/e.length});

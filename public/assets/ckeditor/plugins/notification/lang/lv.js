@@ -1,0 +1,1 @@
+CKEDITOR.plugins.setLang("notification","lv",{closed:"Pazi\u0146ojums aizv\u0113rts."});

@@ -1,0 +1,1 @@
+CKEDITOR.plugins.setLang("notification","et",{closed:"Teavitused on suletud."});

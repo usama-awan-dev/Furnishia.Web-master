@@ -1,0 +1,13 @@
+<%= render 'shared/errors', obj: blog %>
+<%= form_for  blog, blog_form_attributes(blog) do |f| %>
+  <div class="form-group">
+    <%= f.label :title %>
+    <%= f.text_field :title, :class => 'form-control', :ckeditor => { :language => 'en', :toolbar => 'mailedit' } %>
+  </div>
+  <div class="form-group">
+    <%= f.label :description %>
+    <%= f.cktext_area :description, :class => 'form-control', :ckeditor => { :language => 'en', :toolbar => 'mailedit' } %>
+  </div>
+  <%= f.file_field :image ,:required => true%><br><br>
+  <%= f.submit class: "btn btn-block custom-create-blog-btn btn-primary"%>
+<% end %>

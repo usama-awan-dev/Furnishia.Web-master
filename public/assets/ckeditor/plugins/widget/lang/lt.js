@@ -1,0 +1,1 @@
+CKEDITOR.plugins.setLang("widget","lt",{move:"Paspauskite ir tempkite kad perkeltum\u0117te",label:"%1 valdiklis"});

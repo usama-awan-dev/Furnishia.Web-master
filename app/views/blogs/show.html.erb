@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Furnishia</title>
+  <meta name="title" content='<%= @blog.title.html_safe %>'>
+  <meta name="description" content='%= @blog.description.html_safe %>'>
+  <meta name="keywords" content="Furniture, Kitchens & Appliances, Interior Designs. Carpets, Paints, Sanitary, Doors & Wardrobes">
+
+
+  <!-- Twitter -->
+  <!--  <meta property="twitter:card" content="summary_large_image">-->
+  <!--  <meta property="twitter:url" content="https://furnishia.com/">-->
+  <!--  <meta property="twitter:title" content="<%#= @blog.title.html_safe  %>">-->
+  <!--  <meta property="twitter:description" content="<%#= @blog.description.html_safe %>">-->
+  <!--  <meta property="twitter:image" content='<%#= url_for(@blog.image) %>' style="height: 200px;width:200px;">-->
+
+  <%= csrf_meta_tags %>
+
+  <%= favicon_link_tag asset_path('furnishia/logo_icon.jpeg') %>
+
+  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   -->
+
+  <%= stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track': 'reload' %>
+
+  <%= csp_meta_tag %>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <%= stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track': 'reload' %>
+  <%= javascript_include_tag 'application', 'data-turbolinks-track': 'reload' %>
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,500,600&amp;subset=latin-ext" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick-theme.min.css"/>
+  <link rel="stylesheet" href="jquery.rateyo.css"/>
+  <!-- Open Graph / Facebook -->
+  <meta property="og:url" content='<%= "https://furnishia.com/blogs/#{@blog.slug.html_safe}" %>'>
+  <meta property="og:title" content='<%= strip_tags @blog.title %>'>
+  <meta property="og:type" content="website">
+  <meta property="og:description" content='<%= strip_tags @blog.description %>'>
+  <meta property="og:image" content="<%= "https://furnishia.com" + url_for(@blog.image) %>">
+  <meta property="og:image:secure_url" content='<%= "https://furnishia.com" + url_for(@blog.image) %>' style="height: 200px;width:200px;">
+  <meta property="og:image:secure_url" itemprop="image" content='<%= "https://furnishia.com" + url_for(@blog.image) %>' style="height: 200px;width:200px;">
+  <meta property="og:image:alt" content="<%= "https://furnishia.com" + url_for(@blog.image) %>">
+  <link itemprop="thumbnailUrl" href="<%= "https://furnishia.com" + url_for(@blog.image) %>">
+
+
+</head>
+
+<body>
+<span itemprop="image" itemscope itemtype="image/jpeg">
+      <link itemprop="url" href="<%= "https://furnishia.com" + url_for(@blog.image) %>">
+    </span>
+<div class="page-loader"></div>
+<div class="wrapper">
+  <%= render partial: 'shared/navbar' %>
+  <section class="main-header main-header-blog" style="background-image:url(assets/images/gallery-1.jpg)">
+    <header>
+      <div class="container text-center">
+        <h2 class="h2 title">Blog</h2>
+        <ol class="breadcrumb breadcrumb-inverted">
+          <li><a href="<%= root_path %>"><span class="icon icon-home"></span></a></li>
+          <li><a href="<%= blogs_path %>">All Blogs</a></li>
+          <li><a class="active"><%= @blog.title.html_safe %></a></li>
+        </ol>
+      </div>
+    </header>
+  </section>
+
+  <!-- ========================  Blog article ======================== -->
+
+  <section class="blog">
+    <!-- === blog navigation === -->
+    <div class="blog-navigation">
+      <!-- === nav previous === -->
+      <% if @blog_prev.present? %>
+        <%= link_to "", @blog_prev, class: "nav-link prev" %>
+      <% end %>
+      <!-- === nav next === -->
+      <% if @blog_next.present? %>
+        <%= link_to "", @blog_next, class: "nav-link next" %>
+      <% end %>
+    </div> <!--/blog-navigation-->
+    <!-- ========================  Blog post ======================== -->
+
+    <div class="container">
+      <div class="row">
+        <div class="col-sm-10 col-sm-offset-1 col-md-8 col-md-offset-2">
+          <div class="blog-post">
+            <!-- === blog main image & entry info === -->
+            <div class="blog-image-main">
+              <% if @blog.image.attached? %>
+                <%= image_tag(url_for(@blog.image)) %><br>
+              <% else %>
+                <img src="/assets/furnishia/product-1.png" alt="" width="360"/>
+              <% end %>
+            </div>
+            <div class="blog-post-content">
+              <!-- === blog post title === -->
+              <div class="blog-post-title">
+                <h1 class="blog-title custom-blog-title">
+                  <%= @blog.title.html_safe %>
+                </h1>
+                <h2 class="blog-subtitle h5 custom-blog-subtitle">
+                  <%= @blog.description.html_safe %>
+                </h2>
+              </div>
+            </div>
+          </div><!--blog-post-->
+        </div><!--col-sm-8-->
+      </div> <!--/row-->
+    </div><!--/container-->
+  </section>
+
+
+</div>
+<
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.lazyload/1.9.1/jquery.lazyload.min.js">
+
+</script>
+<script src="jquery.rateyo.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.js"></script>
+<!-- Latest compiled and minified CSS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/rateYo/2.3.2/jquery.rateyo.min.css">
+<!-- Latest compiled and minified JavaScript -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/rateYo/2.3.2/jquery.rateyo.min.js"></script>
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-171436670-1"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+        dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+
+    gtag('config', 'UA-171436670-1');
+</script>
+<script>
+    $('.responsivee').slick({
+        dots: true,
+        infinite: true,
+        autoplay: true,
+        autoplaySpeed: 1500,
+        slidesToShow: 5,
+        slidesToScroll: 4,
+        responsive: [
+            {
+                breakpoint: 1024,
+                settings: {
+                    slidesToShow: 3,
+                    slidesToScroll: 3,
+                    infinite: true,
+                    dots: true
+                }
+            },
+            {
+                breakpoint: 600,
+                settings: {
+                    slidesToShow: 2,
+                    slidesToScroll: 2
+                }
+            },
+            {
+                breakpoint: 480,
+                settings: {
+                    slidesToShow: 1,
+                    slidesToScroll: 1
+                }
+            }
+            // You can unslick at a given breakpoint now by adding:
+            // settings: "unslick"
+            // instead of a settings object
+        ]
+    });
+</script>
+<%= render partial: 'shared/footer' %>
+</body>
+</html>
+
+
+
+
+
+
+
+

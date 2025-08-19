@@ -1,0 +1,1 @@
+CKEDITOR.plugins.setLang("notification","fa",{closed:"\u0622\u06af\u0627\u0647\u200c\u0633\u0627\u0632\u06cc \u0628\u0633\u062a\u0647 \u0634\u062f"});

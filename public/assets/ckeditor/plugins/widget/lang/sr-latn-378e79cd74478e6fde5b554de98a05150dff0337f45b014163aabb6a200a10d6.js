@@ -1,0 +1,1 @@
+CKEDITOR.plugins.setLang("widget","sr-latn",{move:"Kliknite i povucite da bi pomerali",label:"%1 modul"});

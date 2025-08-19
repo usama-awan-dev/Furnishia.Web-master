@@ -1,0 +1,1 @@
+CKEDITOR.plugins.setLang("widget","en-au",{move:"Click and drag to move",label:"%1 widget"});

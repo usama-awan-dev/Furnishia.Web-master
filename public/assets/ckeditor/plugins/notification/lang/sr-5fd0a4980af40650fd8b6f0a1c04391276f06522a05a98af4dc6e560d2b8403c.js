@@ -1,0 +1,1 @@
+CKEDITOR.plugins.setLang("notification","sr",{closed:"\u041e\u0431\u0430\u0432\u0435\u0448\u0442\u0435\u045a\u0435 \u0437\u0430\u0442\u0432\u043e\u0440\u0435\u043d\u043e"});

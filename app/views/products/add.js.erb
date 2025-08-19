@@ -1,0 +1,5 @@
+$('#cart').html('<span class="nav-link"><%= link_to user_cart_path(user_id: current_or_guest_user.id, cart_id: current_or_guest_user.cart.id) do %><i class="fa fa-cart-arrow-down custom-cart-style"></i><% end %></span>')
+<% flash.each do |f| %>
+<% type = f[0].to_s.gsub('alert', 'error').gsub('notice', 'success') %>
+show_popups('<%= type %>', '<%= f[1] %>');
+<% end %>
